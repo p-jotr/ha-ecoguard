@@ -2,25 +2,33 @@
   "config": {
     "step": {
       "user": {
-        "title": "EcoGuard",
-        "description": "Sign in with your EcoGuard Curves credentials.",
+        "title": "EcoGuard Curves",
+        "description": "Sign in with the same details you use for your association's consumption portal.",
         "data": {
-          "username": "Username (object number)",
+          "username": "Username",
           "password": "Password",
-          "domain_code": "Domain (e.g. BRFExample)"
+          "domain_code": "Domain"
+        },
+        "data_description": {
+          "username": "Usually your object number, e.g. 123-4-5678.",
+          "domain_code": "Your association's domain code, e.g. BRFExample."
         }
       },
       "meters": {
         "title": "Meters and electricity price",
-        "description": "Choose which meters to import. Electricity price is optional: date=SEK/kWh separated by semicolons, e.g. 2025-01-01=1.5; 2026-01-01=2.5. Leave empty to skip cost.",
+        "description": "Choose which meters to import, and enter your electricity price if you want to track cost.",
         "data": {
           "meters": "Meters",
-          "elec_prices": "Electricity price (SEK/kWh from date)"
+          "elec_prices": "Electricity price"
+        },
+        "data_description": {
+          "meters": "Each meter becomes a device with its own hourly history for the Energy dashboard.",
+          "elec_prices": "Optional. Date=SEK/kWh, separated by semicolons, e.g. 2025-01-01=1.5; 2026-01-01=2.5. Each price applies from its date. Leave empty to skip cost. Changing it recalculates the whole cost history."
         }
       },
       "reauth_confirm": {
-        "title": "EcoGuard",
-        "description": "Enter the new password.",
+        "title": "Sign in again",
+        "description": "EcoGuard rejected the password for {username}. Enter the new password.",
         "data": {
           "password": "Password"
         }
@@ -28,32 +36,36 @@
     },
     "error": {
       "invalid_auth": "Wrong username, password or domain.",
-      "cannot_connect": "Could not connect to EcoGuard.",
+      "cannot_connect": "Could not reach EcoGuard. Try again in a moment.",
+      "domain_not_found": "This account has several domains and none matches the one you entered.",
+      "unknown": "Unexpected error, see the log.",
       "no_meter_selected": "Select at least one meter.",
-      "bad_prices": "Wrong format. Use e.g. 2025-01-01=1.5; 2026-01-01=2.5"
+      "bad_prices": "Wrong format. Use e.g. 2025-01-01=1.5; 2026-01-01=2.5 (no duplicate dates)."
     },
     "abort": {
-      "already_configured": "Already configured.",
+      "already_configured": "This account is already added.",
       "reauth_successful": "Password updated.",
-      "no_meters": "No meters found for this account."
+      "no_meters": "No supported meters found for this account."
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "Meters and electricity price",
-        "description": "Choose which meters to import. Electricity price is optional: date=SEK/kWh separated by semicolons, e.g. 2025-01-01=1.5; 2026-01-01=2.5. Leave empty to skip cost.",
+        "description": "Choose which meters to import, and enter your electricity price if you want to track cost.",
         "data": {
           "meters": "Meters",
-          "elec_prices": "Electricity price (SEK/kWh from date)"
+          "elec_prices": "Electricity price"
+        },
+        "data_description": {
+          "meters": "Each meter becomes a device with its own hourly history for the Energy dashboard.",
+          "elec_prices": "Optional. Date=SEK/kWh, separated by semicolons, e.g. 2025-01-01=1.5; 2026-01-01=2.5. Each price applies from its date. Leave empty to skip cost. Changing it recalculates the whole cost history."
         }
       }
     },
     "error": {
-      "invalid_auth": "Wrong username, password or domain.",
-      "cannot_connect": "Could not connect to EcoGuard.",
       "no_meter_selected": "Select at least one meter.",
-      "bad_prices": "Wrong format. Use e.g. 2025-01-01=1.5; 2026-01-01=2.5"
+      "bad_prices": "Wrong format. Use e.g. 2025-01-01=1.5; 2026-01-01=2.5 (no duplicate dates)."
     }
   },
   "entity": {

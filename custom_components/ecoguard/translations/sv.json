@@ -2,25 +2,33 @@
   "config": {
     "step": {
       "user": {
-        "title": "EcoGuard",
-        "description": "Logga in med dina EcoGuard Curves-uppgifter.",
+        "title": "EcoGuard Curves",
+        "description": "Logga in med samma uppgifter som i din förenings förbrukningsportal.",
         "data": {
-          "username": "Användarnamn (objektnummer)",
+          "username": "Användarnamn",
           "password": "Lösenord",
-          "domain_code": "Domän (t.ex. BRFExample)"
+          "domain_code": "Domän"
+        },
+        "data_description": {
+          "username": "Oftast ditt objektnummer, t.ex. 123-4-5678.",
+          "domain_code": "Föreningens domänkod, t.ex. BRFExample."
         }
       },
       "meters": {
         "title": "Mätare och elpris",
-        "description": "Välj vilka mätare som ska läsas in. Elpris är valfritt: datum=kr/kWh separerat med semikolon, t.ex. 2025-01-01=1.5; 2026-01-01=2.5. Lämna tomt för att inte räkna kostnad.",
+        "description": "Välj vilka mätare som ska läsas in, och ange elpriset om du vill följa kostnaden.",
         "data": {
           "meters": "Mätare",
-          "elec_prices": "Elpris (kr/kWh från datum)"
+          "elec_prices": "Elpris"
+        },
+        "data_description": {
+          "meters": "Varje mätare blir en enhet med egen timhistorik för energipanelen.",
+          "elec_prices": "Valfritt. Datum=kr/kWh, separerade med semikolon, t.ex. 2025-01-01=1,5; 2026-01-01=2,5. Varje pris gäller från sitt datum. Lämna tomt för att inte räkna kostnad. Ändrar du priset räknas hela kostnadshistoriken om."
         }
       },
       "reauth_confirm": {
-        "title": "EcoGuard",
-        "description": "Ange nytt lösenord.",
+        "title": "Logga in igen",
+        "description": "EcoGuard godkände inte lösenordet för {username}. Ange det nya lösenordet.",
         "data": {
           "password": "Lösenord"
         }
@@ -28,32 +36,36 @@
     },
     "error": {
       "invalid_auth": "Fel användarnamn, lösenord eller domän.",
-      "cannot_connect": "Kunde inte ansluta till EcoGuard.",
+      "cannot_connect": "Kunde inte nå EcoGuard. Försök igen om en stund.",
+      "domain_not_found": "Kontot har flera domäner och ingen matchar den du angav.",
+      "unknown": "Oväntat fel, se loggen.",
       "no_meter_selected": "Välj minst en mätare.",
-      "bad_prices": "Fel format. Använd t.ex. 2025-01-01=1.5; 2026-01-01=2.5"
+      "bad_prices": "Fel format. Använd t.ex. 2025-01-01=1,5; 2026-01-01=2,5 (inga dubbla datum)."
     },
     "abort": {
-      "already_configured": "Redan konfigurerad.",
-      "reauth_successful": "Lösenordet uppdaterat.",
-      "no_meters": "Inga mätare hittades för kontot."
+      "already_configured": "Kontot är redan tillagt.",
+      "reauth_successful": "Lösenordet är uppdaterat.",
+      "no_meters": "Inga mätare som stöds hittades för kontot."
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "Mätare och elpris",
-        "description": "Välj vilka mätare som ska läsas in. Elpris är valfritt: datum=kr/kWh separerat med semikolon, t.ex. 2025-01-01=1.5; 2026-01-01=2.5. Lämna tomt för att inte räkna kostnad.",
+        "description": "Välj vilka mätare som ska läsas in, och ange elpriset om du vill följa kostnaden.",
         "data": {
           "meters": "Mätare",
-          "elec_prices": "Elpris (kr/kWh från datum)"
+          "elec_prices": "Elpris"
+        },
+        "data_description": {
+          "meters": "Varje mätare blir en enhet med egen timhistorik för energipanelen.",
+          "elec_prices": "Valfritt. Datum=kr/kWh, separerade med semikolon, t.ex. 2025-01-01=1,5; 2026-01-01=2,5. Varje pris gäller från sitt datum. Lämna tomt för att inte räkna kostnad. Ändrar du priset räknas hela kostnadshistoriken om."
         }
       }
     },
     "error": {
-      "invalid_auth": "Fel användarnamn, lösenord eller domän.",
-      "cannot_connect": "Kunde inte ansluta till EcoGuard.",
       "no_meter_selected": "Välj minst en mätare.",
-      "bad_prices": "Fel format. Använd t.ex. 2025-01-01=1.5; 2026-01-01=2.5"
+      "bad_prices": "Fel format. Använd t.ex. 2025-01-01=1,5; 2026-01-01=2,5 (inga dubbla datum)."
     }
   },
   "entity": {

@@ -24,10 +24,11 @@ Many Swedish housing associations (BRF) bill each apartment's electricity and wa
 ## ✨ Features
 
 - ⚡ **Built for the Energy dashboard.** Consumption is imported as hourly long-term statistics, so every hour lands where it belongs, not when the data arrived.
-- 🕰️ **Full history on day one.** The first setup backfills every hour since you moved in.
+- 🕰️ **Full history on day one.** The first setup backfills every hour since you moved in (the last 365 days if EcoGuard has no move-in date for your account).
 - 🔌 **One device per meter.** Electricity, hot water, cold water, heating and cooling. Pick the meters you want.
 - 💰 **Your real electricity price.** EcoGuard's built-in price often doesn't match what the association charges, so you enter price periods yourself. Change them and the whole cost history is rebuilt.
-- 🪶 **Light on the API.** One request per meter per hour, timed just after EcoGuard publishes the hour. The full backfill is also a single request per meter.
+- 🪶 **Light on the API.** One request per meter per hour, a few minutes after EcoGuard publishes the hour, with retries if EcoGuard is briefly down. The full backfill is also a single request per meter.
+- 🩺 **Self-healing history.** The current month is re-imported on every poll, so hours EcoGuard publishes late or corrects still end up in the statistics.
 - 🇸🇪 **English and Swedish** UI.
 
 ## 📦 Installation
@@ -93,7 +94,7 @@ Each meter becomes a device with these sensors:
 
 | Sensor | Unit | Notes |
 |---|---|---|
-| Today | kWh / L | Water is shown in litres |
+| Today | kWh / L | Water is shown in litres; *unknown* if the meter hasn't reported for hours |
 | Yesterday | kWh / L | |
 | This month | kWh / L | |
 | Cost this month | SEK | Electricity, only when a price is set |
@@ -107,7 +108,7 @@ And these long-term statistics, for the Energy dashboard and statistics cards:
 | `ecoguard:elec_cost_<domain>_mp<meter id>` | SEK |
 
 > [!TIP]
-> Data runs about an hour behind real time: EcoGuard publishes each hour once it has ended, and the integration fetches it at ten past.
+> Data runs about an hour behind real time: EcoGuard publishes each hour once it has ended, and the integration fetches it between ten and fifteen past.
 
 ## 🔌 Supported meters
 
@@ -119,14 +120,14 @@ And these long-term statistics, for the Energy dashboard and statistics cards:
 | Heating | `HEAT` | 🧪 Untested |
 | Cooling | `COOL` | 🧪 Untested |
 
-Have one of the untested meters? Please [open an issue](https://github.com/p-jotr/ha-ecoguard/issues) and say whether it works.
+Meters of other types are skipped. Have one of the untested or skipped meters? Please [open an issue](https://github.com/p-jotr/ha-ecoguard/issues) and say whether it works.
 
 ## 🛠️ Troubleshooting
 
 <details>
 <summary><b>"Wrong username, password or domain"</b></summary>
 
-The API gives the same answer for all three. Most often the domain has a space in it: use `BRFExample`, not `BRF Example`.
+EcoGuard doesn't say which of the three is wrong, so the integration can't either. Check the domain code first: it's your association's code as EcoGuard spells it (spaces are removed for you). If EcoGuard itself is down you get *Could not reach EcoGuard* instead.
 
 </details>
 
@@ -138,7 +139,11 @@ Check **Last reading** on the meter's device. If it is hours old, EcoGuard hasn'
 </details>
 
 <details>
-<summary><b>Debug logging</b></summary>
+<summary><b>Diagnostics and debug logging</b></summary>
+
+**Settings → Devices & services → EcoGuard Curves → ⋮ → Download diagnostics** gives a file to attach to an issue. Your login, object number and meter serials are removed from it.
+
+For more detail, turn on debug logging:
 
 ```yaml
 logger:
@@ -150,7 +155,7 @@ logger:
 
 ## 🤝 Contributing
 
-Issues and pull requests are welcome. The `Validate` workflow runs the Marketplace (HACS) validation and hassfest on every push.
+Issues and pull requests are welcome. The `Validate` workflow runs the Marketplace (HACS) validation, hassfest and the test suite on every push.
 
 ## 📄 License
 

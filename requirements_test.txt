@@ -1,0 +1,4 @@
+# Test helpers and Home Assistant itself; the version must match the targeted HA release.
+# Successor of pytest-homeassistant-custom-component, which stops at HA 2026.10.
+# The bluetooth extra pins habluetooth, which the package's autouse fixtures patch.
+pytest-homeassistant[bluetooth]==2026.12.3
