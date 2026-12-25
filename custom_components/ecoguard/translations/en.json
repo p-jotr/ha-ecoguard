@@ -1,0 +1,78 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EcoGuard",
+        "description": "Sign in with your EcoGuard Curves credentials.",
+        "data": {
+          "username": "Username (object number)",
+          "password": "Password",
+          "domain_code": "Domain (e.g. BRFExample)"
+        }
+      },
+      "meters": {
+        "title": "Meters and electricity price",
+        "description": "Choose which meters to import. Electricity price is optional: date=SEK/kWh separated by semicolons, e.g. 2025-01-01=1.5; 2026-01-01=2.5. Leave empty to skip cost.",
+        "data": {
+          "meters": "Meters",
+          "elec_prices": "Electricity price (SEK/kWh from date)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "EcoGuard",
+        "description": "Enter the new password.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong username, password or domain.",
+      "cannot_connect": "Could not connect to EcoGuard.",
+      "no_meter_selected": "Select at least one meter.",
+      "bad_prices": "Wrong format. Use e.g. 2025-01-01=1.5; 2026-01-01=2.5"
+    },
+    "abort": {
+      "already_configured": "Already configured.",
+      "reauth_successful": "Password updated.",
+      "no_meters": "No meters found for this account."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Meters and electricity price",
+        "description": "Choose which meters to import. Electricity price is optional: date=SEK/kWh separated by semicolons, e.g. 2025-01-01=1.5; 2026-01-01=2.5. Leave empty to skip cost.",
+        "data": {
+          "meters": "Meters",
+          "elec_prices": "Electricity price (SEK/kWh from date)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong username, password or domain.",
+      "cannot_connect": "Could not connect to EcoGuard.",
+      "no_meter_selected": "Select at least one meter.",
+      "bad_prices": "Wrong format. Use e.g. 2025-01-01=1.5; 2026-01-01=2.5"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Today"
+      },
+      "yesterday": {
+        "name": "Yesterday"
+      },
+      "month": {
+        "name": "This month"
+      },
+      "cost_month": {
+        "name": "Cost this month"
+      },
+      "last_reading": {
+        "name": "Last reading"
+      }
+    }
+  }
+}

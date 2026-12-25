@@ -1,0 +1,78 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EcoGuard",
+        "description": "Logga in med dina EcoGuard Curves-uppgifter.",
+        "data": {
+          "username": "Användarnamn (objektnummer)",
+          "password": "Lösenord",
+          "domain_code": "Domän (t.ex. BRFExample)"
+        }
+      },
+      "meters": {
+        "title": "Mätare och elpris",
+        "description": "Välj vilka mätare som ska läsas in. Elpris är valfritt: datum=kr/kWh separerat med semikolon, t.ex. 2025-01-01=1.5; 2026-01-01=2.5. Lämna tomt för att inte räkna kostnad.",
+        "data": {
+          "meters": "Mätare",
+          "elec_prices": "Elpris (kr/kWh från datum)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "EcoGuard",
+        "description": "Ange nytt lösenord.",
+        "data": {
+          "password": "Lösenord"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Fel användarnamn, lösenord eller domän.",
+      "cannot_connect": "Kunde inte ansluta till EcoGuard.",
+      "no_meter_selected": "Välj minst en mätare.",
+      "bad_prices": "Fel format. Använd t.ex. 2025-01-01=1.5; 2026-01-01=2.5"
+    },
+    "abort": {
+      "already_configured": "Redan konfigurerad.",
+      "reauth_successful": "Lösenordet uppdaterat.",
+      "no_meters": "Inga mätare hittades för kontot."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mätare och elpris",
+        "description": "Välj vilka mätare som ska läsas in. Elpris är valfritt: datum=kr/kWh separerat med semikolon, t.ex. 2025-01-01=1.5; 2026-01-01=2.5. Lämna tomt för att inte räkna kostnad.",
+        "data": {
+          "meters": "Mätare",
+          "elec_prices": "Elpris (kr/kWh från datum)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Fel användarnamn, lösenord eller domän.",
+      "cannot_connect": "Kunde inte ansluta till EcoGuard.",
+      "no_meter_selected": "Välj minst en mätare.",
+      "bad_prices": "Fel format. Använd t.ex. 2025-01-01=1.5; 2026-01-01=2.5"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Idag"
+      },
+      "yesterday": {
+        "name": "Igår"
+      },
+      "month": {
+        "name": "Denna månad"
+      },
+      "cost_month": {
+        "name": "Kostnad denna månad"
+      },
+      "last_reading": {
+        "name": "Senaste avläsning"
+      }
+    }
+  }
+}

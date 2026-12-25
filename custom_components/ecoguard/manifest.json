@@ -1,0 +1,24 @@
+{
+  "domain": "ecoguard",
+  "name": "EcoGuard Curves",
+  "categories": [
+    "energy.meters_monitoring",
+    "water.meters_leak_detection"
+  ],
+  "codeowners": [
+    "@p-jotr"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
+  "dependencies": [
+    "recorder"
+  ],
+  "documentation": "https://github.com/p-jotr/ha-ecoguard",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/p-jotr/ha-ecoguard/issues",
+  "requirements": [],
+  "version": "0.2.0"
+}
